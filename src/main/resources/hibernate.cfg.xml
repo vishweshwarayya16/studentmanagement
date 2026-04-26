@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║         Hibernate Configuration — hibernate.cfg.xml      ║
+    ║  Place this file in:  src/main/resources/                ║
+    ╚══════════════════════════════════════════════════════════╝
+-->
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- ════════════════════════════════════════════════
+             DATABASE CONNECTION — MySQL
+             ════════════════════════════════════════════════ -->
+
+        <!-- JDBC Driver -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- Connection URL
+             Format: jdbc:mysql://HOST:PORT/DATABASE?options
+             Change 'test' to your actual schema name.          -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/test?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true
+        </property>
+
+        <!-- Credentials — replace with your MySQL username/password -->
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Vishwa@123</property>
+
+        <!-- ════════════════════════════════════════════════
+             HIBERNATE DIALECT
+             Tells Hibernate which SQL flavour to generate.
+             ════════════════════════════════════════════════ -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- ════════════════════════════════════════════════
+             SCHEMA MANAGEMENT
+             update  → create tables if absent, alter if schema changes
+             create  → drop + recreate every run (use in dev only)
+             validate → only validate, never modify schema
+             none    → do nothing
+             ════════════════════════════════════════════════ -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- ════════════════════════════════════════════════
+             LOGGING / DEBUGGING
+             ════════════════════════════════════════════════ -->
+
+        <!-- Print every SQL statement to console -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- Pretty-print the SQL (multi-line, indented) -->
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Add SQL comments explaining what Hibernate is doing -->
+        <property name="hibernate.use_sql_comments">true</property>
+
+        <!-- ════════════════════════════════════════════════
+             CONNECTION POOL (built-in c3p0 — optional)
+             For production, replace with HikariCP or c3p0.
+             ════════════════════════════════════════════════ -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- ════════════════════════════════════════════════
+             ANNOTATED ENTITY CLASSES
+             List every @Entity class here OR use
+             addAnnotatedClass() in HibernateUtil.java
+             ════════════════════════════════════════════════ -->
+        <mapping class="com.college.entity.Student"/>
+
+    </session-factory>
+</hibernate-configuration>
